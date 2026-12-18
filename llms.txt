@@ -1,0 +1,36 @@
+# TJ Studio
+
+> TJ Studio is a software company in Dighi, Pimpri-Chinchwad, Pune, Maharashtra, India, founded by Tejas Pravin Pawar (Founder & CEO). It builds websites, custom software, business automation, billing/POS and inventory systems, e-commerce stores and dashboards for clients in Pune, across India and worldwide. Tagline: "Complete Digital Solutions for Business Growth" — Websites | Software | Automation.
+
+## Key facts
+- Name: TJ Studio
+- Google Business Profile category: Software company
+- Website: https://tjstudio.in/
+- Address: D-9, BU Bhandari Skyline Road, Pura Bhandari Colony, Dighi, Pimpri-Chinchwad, Pune, Maharashtra 411015, India
+- Coordinates: 18.6227465, 73.8713397
+- Google Maps: https://www.google.com/maps?cid=6627932286367541572
+- Phone / WhatsApp: 093715 27539 (+91 93715 27539) — https://wa.me/919371527539
+- Email: connect@tjstudio.in
+- Hours: Open 24 hours
+- Founder & CEO: Tejas Pravin Pawar (LinkedIn: https://www.linkedin.com/in/tejaspawar9523/)
+- Areas served: Dighi, Bhosari, Moshi, Alandi, Vishrantwadi, Pimpri-Chinchwad, Pune, India and worldwide
+- Languages: English, Hindi, Marathi
+
+## Services
+- Website design & development
+- Custom software development
+- Business automation
+- Billing, POS & inventory software
+- E-commerce website development
+- Dashboards, data engineering & AWS cloud
+- UI/UX and graphic design
+- SEO, GEO & AEO
+- Maintenance & support
+
+## Pages
+- [Home](https://tjstudio.in/)
+- [Services](https://tjstudio.in/#services)
+- [Founder](https://tjstudio.in/#founder)
+- [Location & map](https://tjstudio.in/#visit)
+- [FAQ](https://tjstudio.in/#faq)
+- [Contact](https://tjstudio.in/#contact)

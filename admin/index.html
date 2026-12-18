@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="TJ Studio lead and project management dashboard.">
+  <title>TJ Studio | Lead &amp; Project Manager</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body class="bg-body-tertiary">
+  <!-- Server-verified login. No password is stored in this HTML file. -->
+  <section id="loginScreen" class="min-vh-100 d-flex align-items-center py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white fw-bold rounded-1 px-3 py-3 fs-5">TJ</span>
+                <div><div class="h4 mb-0">TJ Studio</div><div class="small text-secondary">LEAD &amp; PROJECT MANAGER</div></div>
+              </div>
+              <h1 class="h4 mb-1">Admin sign in</h1>
+              <p class="text-secondary small mb-4">Sign in to manage your leads, clients and projects.</p>
+              <div id="loginError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+              <form id="loginForm">
+                <div class="mb-3"><label for="loginUsername" class="form-label">Login ID</label><input id="loginUsername" class="form-control" type="text" autocomplete="username" required maxlength="100" placeholder="Enter admin ID"></div>
+                <div class="mb-4"><label for="loginPassword" class="form-label">Password</label><input id="loginPassword" class="form-control" type="password" autocomplete="current-password" required maxlength="200" placeholder="Enter password"></div>
+                <button id="loginButton" class="btn btn-primary w-100" type="submit">Sign in</button>
+              </form>
+              <p class="text-secondary small mt-4 mb-0">Your session is checked securely by the website's server function.</p>
+            </div>
+          </div>
+          <p class="text-center text-secondary small mt-3 mb-0">&copy; TJ Studio</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="appShell" class="d-none">
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#">
+        <span class="d-inline-flex align-items-center justify-content-center bg-primary text-white fw-bold rounded-1 px-2 py-2">TJ</span>
+        <span>TJ Studio <small class="d-block text-secondary fw-normal">LEAD &amp; PROJECT MANAGER</small></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <span class="badge text-bg-success d-none d-sm-inline">CLOUD DATABASE</span>
+        <button id="exportButtonTop" class="btn btn-outline-primary btn-sm" type="button">Export JSON</button>
+        <button id="logoutButton" class="btn btn-outline-danger btn-sm" type="button">Sign out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-3 px-lg-4 py-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+      <div>
+        <div class="small text-uppercase text-secondary fw-semibold mb-1">TJ Studio workspace</div>
+        <h1 class="h3 mb-1">Leads &amp; Clients</h1>
+        <p class="text-secondary mb-2">Manage contacts, projects and follow-up activity in one place.</p>
+        <div class="alert alert-success py-2 px-3 mb-0 small" role="status">Changes are saved to your secure online database.</div>
+      </div>
+      <button id="addLeadButton" class="btn btn-primary" type="button">+ Add new lead</button>
+    </div>
+
+    <section class="row row-cols-2 row-cols-xl-4 g-3 mb-4" aria-label="Lead overview">
+      <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Total leads / clients</div><div id="statTotal" class="display-6 fw-semibold">0</div><div class="small text-secondary">All saved records</div></div></div></div>
+      <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Follow-ups due</div><div id="statFollow" class="display-6 fw-semibold">0</div><div class="small text-secondary">Marked for follow-up</div></div></div></div>
+      <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Converted clients</div><div id="statConverted" class="display-6 fw-semibold">0</div><div class="small text-secondary">Won opportunities</div></div></div></div>
+      <div class="col"><div class="card h-100 border-0 shadow-sm"><div class="card-body"><div class="small text-secondary">Total projects</div><div id="statProjects" class="display-6 fw-semibold">0</div><div class="small text-secondary">Across all records</div></div></div></div>
+    </section>
+
+    <section class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom py-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-12 col-lg">
+            <div class="row g-2">
+              <div class="col-12 col-md-7 col-xl-8"><input id="searchInput" class="form-control" type="search" placeholder="Search name, address or phone..." aria-label="Search leads"></div>
+              <div class="col-12 col-md-5 col-xl-4">
+                <select id="statusFilter" class="form-select" aria-label="Filter by status">
+                  <option value="">All statuses</option><option>New</option><option>Contacted</option><option>Follow-up</option><option>Qualified</option><option>Converted</option><option>Lost</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-auto">
+            <div class="d-flex gap-2 justify-content-lg-end">
+              <button id="importButton" class="btn btn-outline-secondary btn-sm" type="button">Import JSON</button>
+              <input id="importFile" type="file" accept="application/json,.json" class="d-none">
+              <button id="exportButton" class="btn btn-outline-primary btn-sm" type="button">Backup data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tableContent" class="table-responsive"></div>
+      <div class="card-footer bg-white text-secondary small d-flex flex-column flex-sm-row justify-content-between gap-1">
+        <span id="recordCount">0 records</span><span>Changes save automatically to your online database.</span>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <div class="modal fade" id="adminModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+    <div id="modalDialog" class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div><h2 id="modalTitle" class="modal-title fs-5">Details</h2><p id="modalSubtitle" class="text-secondary small mb-0"></p></div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+        <div id="modalFoot" class="modal-footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex"><div id="toastMessage" class="toast-body">Saved</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    (() => {
+      'use strict';
+      const API_URL = '/.netlify/functions/admin-api';
+      const SESSION_KEY = 'tjstudio_admin_session_v1';
+      let authToken = sessionStorage.getItem(SESSION_KEY) || null;
+      const STATUSES = ['New','Contacted','Follow-up','Qualified','Converted','Lost'];
+      const PROJECT_STATUSES = ['Planning','In Progress','Completed','On Hold','Cancelled'];
+      const $ = (selector, root=document) => root.querySelector(selector);
+      const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+      const modalElement = $('#adminModal');
+      const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+      const toast = bootstrap.Toast.getOrCreateInstance($('#toast'), { delay: 2800 });
+      let db = { version: 1, leads: [] };
+      let selectedLeadId = null;
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+      function uid() { return (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(16).slice(2)); }
+      function dateLabel(value) {
+        if (!value) return '—';
+        const date = new Date(value);
+        if (Number.isNaN(date.getTime())) return '—';
+        return date.toLocaleString(undefined,{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      }
+      function statusBadge(status) {
+        const map = { 'New':'primary','Contacted':'info','Follow-up':'warning','Qualified':'secondary','Converted':'success','Lost':'danger' };
+        const safe = STATUSES.includes(status) ? status : 'New';
+        const color = map[safe];
+        return `<span class="badge text-bg-${color}${color==='warning' || color==='info' ? ' text-dark' : ''}">${escapeHtml(safe)}</span>`;
+      }
+      function projectStatusBadge(status) {
+        const map = { 'Planning':'secondary','In Progress':'primary','Completed':'success','On Hold':'warning','Cancelled':'danger' };
+        const safe = PROJECT_STATUSES.includes(status) ? status : 'Planning';
+        const color = map[safe];
+        return `<span class="badge text-bg-${color}${color==='warning' ? ' text-dark' : ''}">${escapeHtml(safe)}</span>`;
+      }
+      function showToast(message) {
+        $('#toastMessage').textContent = message;
+        toast.show();
+      }
+      function setBusy(button, busy, text) {
+        if (!button) return;
+        button.disabled = busy;
+        if (busy) { button.dataset.originalText = button.innerHTML; button.innerHTML = text || 'Please wait...'; }
+        else if (button.dataset.originalText) { button.innerHTML = button.dataset.originalText; delete button.dataset.originalText; }
+      }
+      async function apiRequest(method='GET', body=null) {
+        const headers = { 'Accept': 'application/json' };
+        if (body !== null) headers['Content-Type'] = 'application/json';
+        if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+        const response = await fetch(API_URL, {
+          method,
+          headers,
+          body: body === null ? undefined : JSON.stringify(body),
+          cache: 'no-store'
+        });
+        let payload = {};
+        try { payload = await response.json(); } catch { payload = {}; }
+        if (!response.ok) {
+          if (response.status === 401 && authToken) expireSession('Your session has expired. Please sign in again.');
+          throw new Error(payload.error || `Request failed (${response.status}).`);
+        }
+        return payload;
+      }
+      async function saveDB(successMessage='Saved') {
+        const payload = await apiRequest('POST', { action: 'save', data: db });
+        db = payload.data && Array.isArray(payload.data.leads) ? payload.data : db;
+        renderDashboard();
+        showToast(`${successMessage} · saved online`);
+      }
+      function normalizeDatabase(parsed) {
+        db = parsed && Array.isArray(parsed.leads) ? parsed : { version: 1, leads: [] };
+        db.leads = db.leads.map(lead => ({
+          ...lead,
+          id: lead.id || uid(),
+          name: lead.name || '',
+          address: lead.address || '',
+          phones: Array.isArray(lead.phones) ? lead.phones : (lead.phone ? [lead.phone] : []),
+          status: STATUSES.includes(lead.status) ? lead.status : 'New',
+          projects: Array.isArray(lead.projects) ? lead.projects : [],
+          notes: Array.isArray(lead.notes) ? lead.notes : [],
+          createdAt: lead.createdAt || new Date().toISOString(),
+          updatedAt: lead.updatedAt || lead.createdAt || new Date().toISOString()
+        }));
+      }
+      async function loadData() {
+        const payload = await apiRequest('GET');
+        normalizeDatabase(payload.data);
+        renderDashboard();
+      }
+      function showDashboard() {
+        $('#loginScreen').classList.add('d-none');
+        $('#appShell').classList.remove('d-none');
+        $('#loginError').classList.add('d-none');
+      }
+      function showLogin(message='') {
+        $('#appShell').classList.add('d-none');
+        $('#loginScreen').classList.remove('d-none');
+        $('#loginPassword').value = '';
+        if (message) {
+          $('#loginError').textContent = message;
+          $('#loginError').classList.remove('d-none');
+        }
+      }
+      function expireSession(message='Please sign in again.') {
+        authToken = null;
+        sessionStorage.removeItem(SESSION_KEY);
+        showLogin(message);
+      }
+      async function signIn(username, password) {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ action: 'login', username, password }),
+          cache: 'no-store'
+        });
+        let payload = {};
+        try { payload = await response.json(); } catch { payload = {}; }
+        if (!response.ok) throw new Error(payload.error || 'Unable to sign in.');
+        if (!payload.token) throw new Error('The server did not return a session token.');
+        authToken = payload.token;
+        sessionStorage.setItem(SESSION_KEY, authToken);
+        await loadData();
+        showDashboard();
+      }
+      async function boot() {
+        if (!authToken) { showLogin(); return; }
+        try {
+          await loadData();
+          showDashboard();
+        } catch (error) {
+          expireSession(error.message || 'Please sign in again.');
+        }
+      }
+      function renderDashboard() {
+        const leads = Array.isArray(db.leads) ? db.leads : [];
+        $('#statTotal').textContent = leads.length;
+        $('#statFollow').textContent = leads.filter(x => x.status === 'Follow-up').length;
+        $('#statConverted').textContent = leads.filter(x => x.status === 'Converted').length;
+        $('#statProjects').textContent = leads.reduce((sum,x) => sum + (Array.isArray(x.projects) ? x.projects.length : 0),0);
+        const search = ($('#searchInput').value || '').trim().toLowerCase();
+        const filter = $('#statusFilter').value;
+        const filtered = leads.filter(lead => {
+          const haystack = [lead.name,lead.address,...(lead.phones||[])].join(' ').toLowerCase();
+          return (!search || haystack.includes(search)) && (!filter || lead.status === filter);
+        }).sort((a,b) => String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')));
+        $('#recordCount').textContent = `${filtered.length} of ${leads.length} record${leads.length===1?'':'s'}`;
+        if (!filtered.length) {
+          $('#tableContent').innerHTML = `<div class="text-center py-5 px-3"><div class="display-6 text-secondary mb-2">⌕</div><h2 class="h5">${leads.length ? 'No matching records' : 'Your pipeline is empty'}</h2><p class="text-secondary mb-3">${leads.length ? 'Try another search term or status filter.' : 'Add your first lead or client to get started.'}</p>${leads.length ? '' : '<button class="btn btn-primary" data-action="add-lead" type="button">+ Add new lead</button>'}</div>`;
+          return;
+        }
+        $('#tableContent').innerHTML = `<table class="table table-hover align-middle mb-0"><thead class="table-light"><tr><th class="ps-3 ps-lg-4">Lead / Client</th><th>Phone number(s)</th><th>Projects</th><th>Status</th><th>Updated</th><th class="text-end pe-3 pe-lg-4">Action</th></tr></thead><tbody>${filtered.map(lead => `
+          <tr>
+            <td class="ps-3 ps-lg-4"><div class="fw-semibold">${escapeHtml(lead.name || 'Unnamed')}</div><div class="small text-secondary text-truncate">${escapeHtml(lead.address || 'No address added')}</div></td>
+            <td class="text-nowrap">${escapeHtml((lead.phones||[]).join(', ') || '—')}</td>
+            <td><span class="badge rounded-pill text-bg-light border text-dark">${(lead.projects||[]).length}</span></td>
+            <td>${statusBadge(lead.status)}</td>
+            <td class="small text-secondary text-nowrap">${escapeHtml(dateLabel(lead.updatedAt || lead.createdAt))}</td>
+            <td class="text-end pe-3 pe-lg-4"><button class="btn btn-sm btn-outline-primary" data-action="view-lead" data-id="${escapeHtml(lead.id)}" type="button">Open</button></td>
+          </tr>`).join('')}</tbody></table>`;
+      }
+      function openModal(title, subtitle, body, foot='', wide=false) {
+        $('#modalTitle').textContent = title;
+        $('#modalSubtitle').textContent = subtitle || '';
+        $('#modalBody').innerHTML = body;
+        $('#modalFoot').innerHTML = foot;
+        $('#modalDialog').classList.toggle('modal-lg', wide);
+        if (!modalElement.classList.contains('show')) modal.show();
+      }
+      function closeModal() { modal.hide(); selectedLeadId = null; }
+      function leadById(id) { return db.leads.find(x => x.id === id); }
+      function phoneRowsMarkup(phones) {
+        return (phones.length ? phones : ['']).map(phone => `<div class="input-group mb-2 phone-row"><input type="tel" class="form-control phone-input" value="${escapeHtml(phone)}" placeholder="Phone number" maxlength="30"><button type="button" class="btn btn-outline-danger phone-remove" aria-label="Remove phone">Remove</button></div>`).join('');
+      }
+      function openLeadForm(lead=null) {
+        const editing = Boolean(lead);
+        const body = `<form id="leadForm">
+          <div class="mb-3"><label for="leadName" class="form-label">Name / Business name <span class="text-danger">*</span></label><input id="leadName" name="name" class="form-control" required maxlength="160" value="${escapeHtml(lead?.name||'')}" placeholder="Enter client or lead name"></div>
+          <div class="mb-3"><label for="leadAddress" class="form-label">Address</label><textarea id="leadAddress" name="address" class="form-control" rows="3" maxlength="1000" placeholder="Area, city, full address">${escapeHtml(lead?.address||'')}</textarea></div>
+          <div class="mb-3"><label class="form-label">Phone number(s)</label><div id="phoneList">${phoneRowsMarkup(lead?.phones?.length ? lead.phones : [''])}</div><button id="addPhoneButton" type="button" class="btn btn-sm btn-outline-secondary">+ Add another number</button></div>
+          <div class="mb-3"><label for="leadStatus" class="form-label">Lead status</label><select id="leadStatus" name="status" class="form-select">${STATUSES.map(s=>`<option ${((lead?.status||'New')===s)?'selected':''}>${s}</option>`).join('')}</select></div>
+        </form>`;
+        const foot = `<button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button id="saveLeadButton" class="btn btn-primary" type="submit" form="leadForm">${editing?'Save changes':'Create lead'}</button>`;
+        openModal(editing?'Edit lead / client':'Add new lead',editing?'Update the contact details and current status.':'Create a contact, then add one or more projects.',body,foot);
+        $('#addPhoneButton').addEventListener('click', () => addPhoneRow(''));
+        $('#phoneList').addEventListener('click', e => { if (e.target.closest('.phone-remove')) { const row=e.target.closest('.phone-row'); if ($$('.phone-row',$('#phoneList')).length>1) row.remove(); else $('.phone-input',row).value=''; } });
+        $('#leadForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const name=$('#leadName').value.trim();
+          if (!name) return;
+          const phoneValues=$$('.phone-input').map(x=>x.value.trim()).filter(Boolean);
+          const now=new Date().toISOString();
+          const updated={id:lead?.id||uid(),name,address:$('#leadAddress').value.trim(),phones:[...new Set(phoneValues)],status:$('#leadStatus').value,projects:lead?.projects||[],notes:lead?.notes||[],createdAt:lead?.createdAt||now,updatedAt:now};
+          if (editing) db.leads=db.leads.map(x=>x.id===lead.id?updated:x); else db.leads.unshift(updated);
+          const button=$('#saveLeadButton'); setBusy(button,true,'Saving...');
+          try { await saveDB(editing?'Lead updated':'Lead created'); closeModal(); }
+          catch(error){showToast(error.message);setBusy(button,false);}
+        });
+      }
+      function addPhoneRow(value) {
+        const row=document.createElement('div'); row.className='input-group mb-2 phone-row';
+        const input=document.createElement('input'); input.type='tel'; input.className='form-control phone-input'; input.maxLength=30; input.placeholder='Phone number'; input.value=value||'';
+        const button=document.createElement('button'); button.type='button'; button.className='btn btn-outline-danger phone-remove'; button.textContent='Remove'; button.setAttribute('aria-label','Remove phone');
+        row.append(input,button); $('#phoneList').append(row); input.focus();
+      }
+      function openLeadDetail(id) {
+        const lead=leadById(id); if(!lead) return;
+        selectedLeadId=id;
+        const phones=(lead.phones||[]).length ? `<div class="d-flex flex-wrap gap-2">${lead.phones.map(p=>`<a class="badge text-bg-light border text-decoration-none text-dark" href="tel:${encodeURIComponent(p)}">${escapeHtml(p)}</a>`).join('')}</div>` : '<div class="text-secondary small">No phone numbers saved.</div>';
+        const projects=(lead.projects||[]).length ? `<div class="row row-cols-1 row-cols-md-2 g-3">${lead.projects.map(project=>`<div class="col"><article class="card h-100"><div class="card-body"><div class="d-flex justify-content-between align-items-start gap-2 mb-2"><h3 class="h6 mb-0">${escapeHtml(project.name||'Untitled project')}</h3>${projectStatusBadge(project.status||'Planning')}</div><p class="small text-secondary mb-3">${escapeHtml(project.description||'No project description.')}</p><div class="small text-secondary mb-3"><div>${project.budget?`Budget: ${escapeHtml(project.budget)}`:'No budget set'}</div><div>${project.dueDate?`Due ${escapeHtml(project.dueDate)}`:''}</div></div><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-primary" type="button" data-action="edit-project" data-id="${escapeHtml(project.id)}">Edit project</button><button class="btn btn-sm btn-outline-danger" type="button" data-action="delete-project" data-id="${escapeHtml(project.id)}">Delete</button></div></div></article></div>`).join('')}</div>` : `<p class="text-secondary small mb-3">No projects added to this client yet.</p>`;
+        const notes=(lead.notes||[]).length ? `<div class="list-group mb-3">${[...lead.notes].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(note=>`<div class="list-group-item"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2"><span class="small text-secondary">${escapeHtml(dateLabel(note.createdAt))}</span>${note.status?statusBadge(note.status):''}</div><div class="text-break">${escapeHtml(note.text||'')}</div></div>`).join('')}</div>` : `<p class="text-secondary small mb-3">No notes yet. Add your first call or follow-up note below.</p>`;
+        const body=`<div class="row g-3 mb-4">
+          <div class="col-md-8"><div class="h4 mb-1">${escapeHtml(lead.name)}</div><div class="text-secondary mb-3">${escapeHtml(lead.address||'Address not added')}</div>${phones}<div class="form-text mt-3">Created ${escapeHtml(dateLabel(lead.createdAt))}</div></div>
+          <div class="col-md-4"><div class="card bg-body-tertiary border-0"><div class="card-body"><label for="detailStatus" class="form-label fw-semibold">Current lead status</label><select id="detailStatus" class="form-select form-select-sm">${STATUSES.map(s=>`<option ${lead.status===s?'selected':''}>${s}</option>`).join('')}</select><div class="form-text">Changing this saves immediately.</div><div class="d-grid gap-2 mt-3"><button id="editLeadButton" class="btn btn-sm btn-outline-primary" type="button">Edit contact details</button><button id="deleteLeadButton" class="btn btn-sm btn-outline-danger" type="button">Delete lead / client</button></div></div></div></div>
+        </div>
+        <section class="mb-4"><div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3"><div><h3 class="h5 mb-0">Projects</h3><div class="small text-secondary">${(lead.projects||[]).length} project(s) linked to this client</div></div><button id="addProjectButton" class="btn btn-primary btn-sm" type="button">+ Add project</button></div>${projects}</section>
+        <section><div class="mb-3"><h3 class="h5 mb-0">Lead notes &amp; activity</h3><div class="small text-secondary">Record calls, conversations, next steps and status updates.</div></div>${notes}<form id="noteForm" class="border rounded p-3 bg-body-tertiary"><div class="row g-3"><div class="col-md-8"><label for="noteText" class="form-label">Add a note <span class="text-danger">*</span></label><textarea id="noteText" class="form-control" rows="3" required maxlength="3000" placeholder="Example: Spoke with the client. They asked for a quotation next week..."></textarea></div><div class="col-md-4"><label for="noteStatus" class="form-label">Update status (optional)</label><select id="noteStatus" class="form-select"><option value="">Do not change status</option>${STATUSES.map(s=>`<option>${s}</option>`).join('')}</select><div class="form-text">Choose a status only when this note should also update the lead.</div></div></div><div class="d-flex justify-content-end mt-3"><button id="saveNoteButton" class="btn btn-primary btn-sm" type="submit">+ Save note</button></div></form></section>`;
+        const foot=`<button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Close</button><span class="text-secondary small me-auto">Changes save automatically to your online database.</span>`;
+        openModal('Lead / client details','Contact information, related projects and activity history.',body,foot,true);
+        $('#detailStatus').addEventListener('change',async e=>{
+          const current=leadById(id); if(!current)return; current.status=e.target.value;current.updatedAt=new Date().toISOString();
+          try{await saveDB('Lead status updated');openLeadDetail(id);}catch(error){showToast(error.message);}
+        });
+        $('#editLeadButton').addEventListener('click',()=>openLeadForm(leadById(id)));
+        $('#deleteLeadButton').addEventListener('click',async()=>{
+          if(!confirm(`Delete “${lead.name}” and all its linked projects and notes? This cannot be undone.`))return;
+          db.leads=db.leads.filter(x=>x.id!==id);
+          try{await saveDB('Lead deleted');closeModal();}catch(error){showToast(error.message);}
+        });
+        $('#addProjectButton').addEventListener('click',()=>openProjectForm(id,null));
+        $('#noteForm').addEventListener('submit',async e=>{
+          e.preventDefault();const current=leadById(id);if(!current)return;
+          const text=$('#noteText').value.trim();if(!text)return;
+          const status=$('#noteStatus').value;const now=new Date().toISOString();
+          current.notes=current.notes||[];current.notes.push({id:uid(),text,status,createdAt:now});
+          if(status)current.status=status;current.updatedAt=now;
+          const button=$('#saveNoteButton');setBusy(button,true,'Saving...');
+          try{await saveDB('Note added');openLeadDetail(id);}catch(error){showToast(error.message);setBusy(button,false);}
+        });
+      }
+      function openProjectForm(leadId, project=null) {
+        const editing=Boolean(project);
+        const body=`<form id="projectForm">
+          <div class="mb-3"><label for="projectName" class="form-label">Project name <span class="text-danger">*</span></label><input id="projectName" class="form-control" required maxlength="160" value="${escapeHtml(project?.name||'')}" placeholder="Website redesign, branding, monthly maintenance..."></div>
+          <div class="mb-3"><label for="projectDescription" class="form-label">Project details</label><textarea id="projectDescription" class="form-control" rows="3" maxlength="1500" placeholder="Scope, requirements, deliverables...">${escapeHtml(project?.description||'')}</textarea></div>
+          <div class="row g-3"><div class="col-md-4"><label for="projectStatus" class="form-label">Project status</label><select id="projectStatus" class="form-select">${PROJECT_STATUSES.map(s=>`<option ${((project?.status||'Planning')===s)?'selected':''}>${s}</option>`).join('')}</select></div><div class="col-md-4"><label for="projectBudget" class="form-label">Budget / quote</label><input id="projectBudget" class="form-control" maxlength="80" value="${escapeHtml(project?.budget||'')}" placeholder="e.g. ₹25,000"></div><div class="col-md-4"><label for="projectDueDate" class="form-label">Target date</label><input id="projectDueDate" type="date" class="form-control" value="${escapeHtml(project?.dueDate||'')}"></div></div>
+        </form>`;
+        const foot=`<button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Cancel</button><button id="saveProjectButton" class="btn btn-primary" type="submit" form="projectForm">${editing?'Save project':'Add project'}</button>`;
+        openModal(editing?'Edit project':'Add project',`Linked to ${escapeHtml(leadById(leadId)?.name||'client')}.`,body,foot);
+        $('#projectForm').addEventListener('submit',async e=>{
+          e.preventDefault();const lead=leadById(leadId);if(!lead)return;
+          const now=new Date().toISOString();const updated={id:project?.id||uid(),name:$('#projectName').value.trim(),description:$('#projectDescription').value.trim(),status:$('#projectStatus').value,budget:$('#projectBudget').value.trim(),dueDate:$('#projectDueDate').value,createdAt:project?.createdAt||now,updatedAt:now};
+          if(!updated.name)return;lead.projects=lead.projects||[];
+          if(editing)lead.projects=lead.projects.map(x=>x.id===project.id?updated:x);else lead.projects.push(updated);
+          lead.updatedAt=now;const button=$('#saveProjectButton');setBusy(button,true,'Saving...');
+          try{await saveDB(editing?'Project updated':'Project added');openLeadDetail(leadId);}catch(error){showToast(error.message);setBusy(button,false);}
+        });
+      }
+      async function deleteProject(projectId) {
+        const lead=leadById(selectedLeadId);if(!lead)return;
+        const project=(lead.projects||[]).find(x=>x.id===projectId);if(!project)return;
+        if(!confirm(`Delete project “${project.name}”?`))return;
+        lead.projects=lead.projects.filter(x=>x.id!==projectId);lead.updatedAt=new Date().toISOString();
+        try{await saveDB('Project deleted');openLeadDetail(lead.id);}catch(error){showToast(error.message);}
+      }
+      function exportJSON() {
+        const payload={...db,exportedAt:new Date().toISOString(),source:'TJ Studio Lead Manager (Netlify)'};
+        const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');a.href=url;a.download=`tjstudio-leads-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast('JSON backup downloaded');
+      }
+      async function importJSON(file) {
+        if(!file)return;
+        try{
+          const parsed=JSON.parse(await file.text());
+          if(!parsed || !Array.isArray(parsed.leads))throw new Error('This file is not a valid TJ Studio leads backup.');
+          if(!confirm(`Import ${parsed.leads.length} record(s)? This will replace the current records in your online database.`))return;
+          db={version:1,leads:parsed.leads};
+          await saveDB('Backup imported successfully');
+        }catch(error){showToast(error.message||'Unable to import this file.');}
+        finally{$('#importFile').value='';}
+      }
+
+      $('#addLeadButton').addEventListener('click',()=>openLeadForm());
+      $('#searchInput').addEventListener('input',renderDashboard);
+      $('#statusFilter').addEventListener('change',renderDashboard);
+      $('#exportButton').addEventListener('click',exportJSON);
+      $('#exportButtonTop').addEventListener('click',exportJSON);
+      $('#importButton').addEventListener('click',()=>$('#importFile').click());
+      $('#importFile').addEventListener('change',e=>importJSON(e.target.files?.[0]));
+      $('#tableContent').addEventListener('click',e=>{
+        const button=e.target.closest('[data-action]');if(!button)return;
+        const action=button.dataset.action,id=button.dataset.id;
+        if(action==='view-lead')openLeadDetail(id);
+        if(action==='add-lead')openLeadForm();
+      });
+      $('#modalBody').addEventListener('click',e=>{
+        const button=e.target.closest('[data-action]');if(!button)return;
+        const action=button.dataset.action,id=button.dataset.id;
+        if(action==='edit-project'){const lead=leadById(selectedLeadId);const p=lead?.projects?.find(x=>x.id===id);if(p)openProjectForm(lead.id,p);}
+        if(action==='delete-project')deleteProject(id);
+      });
+      modalElement.addEventListener('hidden.bs.modal',()=>{selectedLeadId=null;});
+      $('#loginForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = $('#loginButton');
+        const username = $('#loginUsername').value.trim();
+        const password = $('#loginPassword').value;
+        if (!username || !password) return;
+        setBusy(button, true, 'Signing in...');
+        $('#loginError').classList.add('d-none');
+        try {
+          await signIn(username, password);
+          $('#loginPassword').value = '';
+        } catch (error) {
+          $('#loginError').textContent = error.message || 'Unable to sign in.';
+          $('#loginError').classList.remove('d-none');
+          authToken = null;
+          sessionStorage.removeItem(SESSION_KEY);
+        } finally {
+          setBusy(button, false);
+        }
+      });
+      $('#logoutButton').addEventListener('click', () => expireSession('You have signed out.'));
+      boot();
+    })();
+  </script>
+</body>
+</html>
